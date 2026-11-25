@@ -1,19 +1,19 @@
 Summary:	C library for Etebase
 Summary(pl.UTF-8):	Biblioteka C do Etebase
 Name:		libetebase
-Version:	0.5.4
-Release:	3
+Version:	0.5.8
+Release:	1
 License:	BSD
 Group:		Libraries
 #Source0Download: https://github.com/etesync/libetebase/tags
 Source0:	https://github.com/etesync/libetebase/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	72adab5b63137fea914218e1247ad649
+# Source0-md5:	8315a77a01c1e620dbd807c4c95ba10e
 # cd %{name}-%{version}
 # cargo vendor
 # cd ..
 # tar cJf %{name}-%{version}-vendor.tar.xz %{name}-%{version}/{vendor,Cargo.lock}
 Source1:	%{name}-%{version}-vendor.tar.xz
-# Source1-md5:	977ba8e9e648de63a92d3768b78219aa
+# Source1-md5:	2762e6126985546794788863c0490d79
 URL:		https://www.etebase.com/
 BuildRequires:	cargo
 BuildRequires:	libsodium-devel >= 1.0.18
@@ -26,7 +26,8 @@ Requires:	libsodium >= 1.0.18
 ExclusiveArch:	%{x8664} %{ix86} x32 aarch64
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
-%define		_debugsource_packages	0
+# debugsource list is empty for rust builds
+%undefine	_debugsource_packages
 
 %description
 C library for Etebase.
